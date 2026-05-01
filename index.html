@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>José Vinícius Roque da Silva | Portfólio</title>
+
+  <style>
+    /* ==========================================================================
+       Reset
+       ========================================================================== */
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #030303;
+      color: #fff;
+      font-family: Arial, Helvetica, sans-serif;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(0, 255, 180, .14), transparent 30%),
+        radial-gradient(circle at 80% 10%, rgba(0, 120, 255, .10), transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(0, 255, 180, .08), transparent 35%);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ==========================================================================
+       Base
+       ========================================================================== */
+
+    .container {
+      width: min(1200px, 92%);
+      margin: auto;
+      padding: 40px 0;
+    }
+
+    section {
+      padding: 80px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    .section-title {
+      font-size: 14px;
+      color: #10b981;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 32px;
+      font-weight: 900;
+      font-family: Consolas, monospace;
+    }
+
+    .green {
+      color: #10b981;
+    }
+
+    .blue {
+      color: #38bdf8;
+    }
+
+    /* ==========================================================================
+       Hero
+       ========================================================================== */
+
+    .hero {
+      min-height: 90vh;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 60px;
+      border-top: none;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(209, 250, 229, .12);
+      border: 1px solid rgba(16, 185, 129, .4);
+      color: #a7f3d0;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      margin-bottom: 28px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      background: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 16px #10b981;
+    }
+
+    h1 {
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .95;
+      letter-spacing: -4px;
+      font-weight: 900;
+    }
+
+    h1 span {
+      color: #10b981;
+      text-shadow: 0 0 35px rgba(16, 185, 129, .45);
+    }
+
+    .subtitle {
+      margin-top: 24px;
+      color: #d4d4d8;
+      font-size: 20px;
+      line-height: 1.6;
+      max-width: 720px;
+    }
+
+    .info {
+      margin-top: 28px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: #a1a1aa;
+      font-size: 15px;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 34px;
+    }
+
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 15px 24px;
+      border-radius: 16px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: .3s ease;
+    }
+
+    .btn-primary {
+      background: #10b981;
+      color: #020617;
+      box-shadow: 0 0 30px rgba(16, 185, 129, .35);
+    }
+
+    .btn-secondary {
+      background: rgba(255,255,255,.04);
+      color: #fff;
+      border: 1px solid #27272a;
+    }
+
+    .btn:hover {
+      transform: translateY(-4px);
+    }
+
+    /* ==========================================================================
+       Terminal
+       ========================================================================== */
+
+    .terminal-card {
+      position: relative;
+      background: rgba(10, 10, 10, .86);
+      border: 1px solid rgba(16, 185, 129, .35);
+      border-radius: 28px;
+      padding: 24px;
+      min-height: 430px;
+      box-shadow: 0 0 80px rgba(16, 185, 129, .16);
+      overflow: hidden;
+      animation: float 5s ease-in-out infinite;
+    }
+
+    .terminal-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -80%;
+      width: 60%;
+      height: 2px;
+      background: #10b981;
+      box-shadow: 0 0 18px #10b981;
+      animation: scan 3s linear infinite;
+    }
+
+    .terminal-top {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 28px;
+    }
+
+    .circle {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #ef4444;
+    }
+
+    .circle:nth-child(2) {
+      background: #f59e0b;
+    }
+
+    .circle:nth-child(3) {
+      background: #10b981;
+    }
+
+    .terminal {
+      font-family: Consolas, monospace;
+      font-size: 15px;
+      line-height: 1.9;
+      color: #d1d5db;
+      min-height: 240px;
+    }
+
+    .progress {
+      height: 8px;
+      background: #18181b;
+      border-radius: 999px;
+      margin-top: 22px;
+      overflow: hidden;
+    }
+
+    .progress span {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: linear-gradient(90deg, #10b981, #67e8f9);
+      border-radius: 999px;
+      animation: load 4s infinite;
+    }
+
+    /* ==========================================================================
+       Skills
+       ========================================================================== */
+
+    .skills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .skill {
+      padding: 12px 16px;
+      background: rgba(16, 185, 129, .12);
+      border: 1px solid rgba(16, 185, 129, .35);
+      color: #d1fae5;
+      border-radius: 12px;
+      font-size: 14px;
+      transition: .3s;
+    }
+
+    .skill:hover {
+      background: #10b981;
+      color: #020617;
+      transform: translateY(-4px);
+    }
+
+    /* ==========================================================================
+       Timeline
+       ========================================================================== */
+
+    .timeline {
+      display: grid;
+      gap: 28px;
+    }
+
+    .job {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 28px;
+      padding: 26px;
+      border: 1px solid #27272a;
+      background: rgba(255,255,255,.035);
+      border-radius: 22px;
+      transition: .3s;
+    }
+
+    .job:hover {
+      transform: translateX(10px);
+      border-color: #10b981;
+    }
+
+    .job-date {
+      color: #10b981;
+      font-weight: 900;
+      font-family: Consolas, monospace;
+    }
+
+    .job h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .job strong {
+      color: #d4d4d8;
+    }
+
+    .job p {
+      margin-top: 12px;
+      color: #a1a1aa;
+      line-height: 1.6;
+    }
+
+    /* ==========================================================================
+       Projects
+       ========================================================================== */
+
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .project {
+      background: #111;
+      border: 1px solid #27272a;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 360px;
+      transition: .35s;
+    }
+
+    .project:hover {
+      transform: translateY(-10px);
+      border-color: #10b981;
+      box-shadow: 0 0 50px rgba(16, 185, 129, .16);
+    }
+
+    .project-head {
+      padding: 22px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .project-head h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .project-head p {
+      color: #a1a1aa;
+    }
+
+    .project-body {
+      padding: 22px;
+      font-family: Consolas, monospace;
+      color: #d4d4d8;
+      min-height: 190px;
+    }
+
+    .browser {
+      border: 1px solid #334155;
+      border-radius: 14px;
+      overflow: hidden;
+      margin-top: 18px;
+    }
+
+    .browser-bar {
+      background: #1e293b;
+      padding: 8px;
+      color: #94a3b8;
+      font-size: 12px;
+    }
+
+    .browser-screen {
+      background: #0f172a;
+      padding: 18px;
+    }
+
+    .login-line {
+      height: 12px;
+      background: #2563eb;
+      border-radius: 8px;
+      margin: 10px 0;
+      animation: pulse 1.4s infinite;
+    }
+
+    .network {
+      height: 180px;
+      position: relative;
+    }
+
+    .node {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      border: 2px solid #10b981;
+      color: #10b981;
+      font-size: 11px;
+      background: #020617;
+      box-shadow: 0 0 20px rgba(16,185,129,.4);
+    }
+
+    .n1 { left: 10%; top: 55%; }
+    .n2 { left: 45%; top: 15%; }
+    .n3 { left: 45%; top: 75%; }
+    .n4 { right: 10%; top: 55%; }
+
+    .packet {
+      width: 10px;
+      height: 10px;
+      background: #38bdf8;
+      border-radius: 50%;
+      position: absolute;
+      left: 15%;
+      top: 62%;
+      animation: packetMove 3s infinite linear;
+      box-shadow: 0 0 16px #38bdf8;
+    }
+
+    .table-demo {
+      margin-top: 18px;
+      border-top: 1px solid #334155;
+      padding-top: 14px;
+      font-size: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 50px 1fr 80px;
+      padding: 6px 0;
+      border-bottom: 1px solid #1f2937;
+    }
+
+    /* ==========================================================================
+       Education
+       ========================================================================== */
+
+    .education-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .education-card {
+      background: #111;
+      border: 1px solid #27272a;
+      border-radius: 24px;
+      overflow: hidden;
+      min-height: 360px;
+      transition: .35s;
+    }
+
+    .education-card:hover {
+      transform: translateY(-10px);
+      border-color: #10b981;
+      box-shadow: 0 0 50px rgba(16, 185, 129, .16);
+    }
+
+    .education-head {
+      padding: 22px;
+      background: #1c1c1c;
+      border-bottom: 1px solid #27272a;
+    }
+
+    .education-head h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .education-head p {
+      color: #a1a1aa;
+    }
+
+    .education-animation {
+      height: 230px;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at center, rgba(16,185,129,.10), transparent 45%),
+        #0b0b0b;
+    }
+
+    .code-window {
+      position: absolute;
+      left: 36px;
+      top: 42px;
+      width: 170px;
+      height: 120px;
+      border: 1px solid #334155;
+      border-radius: 14px;
+      background: #020617;
+      padding: 18px;
+      box-shadow: 0 0 30px rgba(16,185,129,.14);
+    }
+
+    .code-line {
+      height: 9px;
+      background: linear-gradient(90deg, #10b981, #38bdf8);
+      border-radius: 999px;
+      margin-bottom: 14px;
+      animation: codePulse 1.8s infinite ease-in-out;
+      transform-origin: left;
+    }
+
+    .w80 { width: 80%; }
+    .w55 { width: 55%; }
+    .w70 { width: 70%; }
+    .w45 { width: 45%; }
+
+    .database-cylinder {
+      position: absolute;
+      right: 48px;
+      bottom: 42px;
+      width: 86px;
+      height: 90px;
+      border: 2px solid #10b981;
+      border-radius: 50% / 18%;
+      color: #10b981;
+      display: grid;
+      place-items: center;
+      font-family: Consolas, monospace;
+      box-shadow: 0 0 25px rgba(16,185,129,.35);
+      animation: dbFloat 3s infinite ease-in-out;
+    }
+
+    .api-box {
+      position: absolute;
+      right: 160px;
+      top: 58px;
+      padding: 14px 20px;
+      border: 1px solid #38bdf8;
+      color: #38bdf8;
+      border-radius: 12px;
+      font-family: Consolas, monospace;
+      background: #020617;
+      animation: apiBlink 2s infinite;
+    }
+
+    .system-flow {
+      position: absolute;
+      left: 205px;
+      top: 101px;
+      width: 210px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #10b981, transparent);
+      animation: flowMove 1.5s infinite linear;
+    }
+
+    .screen {
+      position: absolute;
+      width: 120px;
+      height: 72px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-family: Consolas, monospace;
+      font-weight: 800;
+      border: 1px solid #10b981;
+      color: #10b981;
+      background: #020617;
+      box-shadow: 0 0 24px rgba(16,185,129,.25);
+    }
+
+    .front {
+      left: 60px;
+      top: 52px;
+      animation: floatA 3s infinite ease-in-out;
+    }
+
+    .back {
+      left: 220px;
+      top: 88px;
+      animation: floatB 3.5s infinite ease-in-out;
+    }
+
+    .server {
+      right: 70px;
+      top: 52px;
+      animation: floatC 4s infinite ease-in-out;
+    }
+
+    .stack-bars {
+      position: absolute;
+      left: 70px;
+      bottom: 42px;
+      right: 70px;
+      display: flex;
+      gap: 14px;
+      align-items: end;
+      justify-content: center;
+    }
+
+    .stack-bars span {
+      width: 34px;
+      background: linear-gradient(180deg, #10b981, #38bdf8);
+      border-radius: 999px;
+      animation: barGrow 1.6s infinite ease-in-out;
+    }
+
+    .stack-bars span:nth-child(1) {
+      height: 50px;
+    }
+
+    .stack-bars span:nth-child(2) {
+      height: 78px;
+      animation-delay: .2s;
+    }
+
+    .stack-bars span:nth-child(3) {
+      height: 38px;
+      animation-delay: .4s;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+
+    .footer {
+      text-align: center;
+      color: #71717a;
+      padding: 50px 0;
+      border-top: 1px solid rgba(255,255,255,.08);
+    }
+
+    /* ==========================================================================
+       Animations
+       ========================================================================== */
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-14px); }
+    }
+
+    @keyframes scan {
+      0% { left: -80%; }
+      100% { left: 130%; }
+    }
+
+    @keyframes load {
+      0% { width: 0; }
+      60% { width: 85%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes pulse {
+      0%,100% { opacity: .35; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes packetMove {
+      0% { left: 15%; top: 62%; }
+      33% { left: 48%; top: 28%; }
+      66% { left: 48%; top: 80%; }
+      100% { left: 82%; top: 62%; }
+    }
+
+    @keyframes codePulse {
+      0%, 100% { opacity: .35; transform: scaleX(.8); }
+      50% { opacity: 1; transform: scaleX(1); }
+    }
+
+    @keyframes dbFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-12px); }
+    }
+
+    @keyframes apiBlink {
+      0%, 100% { opacity: .45; }
+      50% { opacity: 1; }
+    }
+
+    @keyframes flowMove {
+      0% { transform: translateX(-40px); opacity: .2; }
+      50% { opacity: 1; }
+      100% { transform: translateX(40px); opacity: .2; }
+    }
+
+    @keyframes floatA {
+      0%, 100% { transform: translateY(0) rotate(-2deg); }
+      50% { transform: translateY(-12px) rotate(2deg); }
+    }
+
+    @keyframes floatB {
+      0%, 100% { transform: translateY(0) rotate(2deg); }
+      50% { transform: translateY(-16px) rotate(-2deg); }
+    }
+
+    @keyframes floatC {
+      0%, 100% { transform: translateY(0) rotate(-1deg); }
+      50% { transform: translateY(-10px) rotate(1deg); }
+    }
+
+    @keyframes barGrow {
+      0%, 100% { transform: scaleY(.55); opacity: .45; }
+      50% { transform: scaleY(1); opacity: 1; }
+    }
+
+    /* ==========================================================================
+       Responsive
+       ========================================================================== */
+
+    @media (max-width: 850px) {
+      .hero,
+      .projects,
+      .education-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .job {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        letter-spacing: -2px;
+      }
+
+      .system-flow {
+        width: 120px;
+      }
+
+      .screen {
+        width: 95px;
+      }
+
+      .back {
+        left: 160px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <!-- Hero -->
+    <section class="hero">
+      <div>
+        <div class="badge">
+          <span class="dot"></span>
+          Disponível para oportunidades
+        </div>
+
+        <h1>
+          José Vinícius<br />
+          <span>Roque da Silva</span>
+        </h1>
+
+        <p class="subtitle">
+          Desenvolvedor de Software e Analista de Dados com experiência em backend,
+          RPA, integração de sistemas, APIs, automação e soluções de Data Analytics.
+        </p>
+
+        <div class="info">
+          <span>📍 São Paulo - SP</span>
+          <span>📞 (11) 98075-4328</span>
+          <span>✉️ roquejose_comercial@icloud.com</span>
+          <span>💻 GitHub: vinicius-roque-d-silva</span>
+        </div>
+
+        <div class="buttons">
+          <a class="btn btn-primary" href="https://wa.me/5511980754328" target="_blank">
+  Entrar em contato
+</a>
+          <a class="btn btn-secondary" href="#projetos">Ver projetos</a>
+        </div>
+      </div>
+
+      <div class="terminal-card">
+        <div class="terminal-top">
+          <span class="circle"></span>
+          <span class="circle"></span>
+          <span class="circle"></span>
+        </div>
+
+        <div class="terminal" id="terminal"></div>
+
+        <div class="progress">
+          <span></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Skills -->
+    <section>
+      <div class="section-title">// habilidades técnicas</div>
+
+      <div class="skills">
+        <span class="skill">Python</span>
+        <span class="skill">Java</span>
+        <span class="skill">PHP</span>
+        <span class="skill">C/C++</span>
+        <span class="skill">ADVPL</span>
+        <span class="skill">SQL</span>
+        <span class="skill">Django</span>
+        <span class="skill">FastAPI</span>
+        <span class="skill">Flask</span>
+        <span class="skill">Celery</span>
+        <span class="skill">Redis</span>
+        <span class="skill">RabbitMQ</span>
+        <span class="skill">Pandas</span>
+        <span class="skill">NumPy</span>
+        <span class="skill">Scikit-learn</span>
+        <span class="skill">PySpark</span>
+        <span class="skill">Power BI</span>
+        <span class="skill">Selenium</span>
+        <span class="skill">Playwright</span>
+        <span class="skill">BeautifulSoup</span>
+        <span class="skill">Airflow</span>
+        <span class="skill">Robot Framework</span>
+        <span class="skill">PostgreSQL</span>
+        <span class="skill">MariaDB</span>
+        <span class="skill">SQLite</span>
+        <span class="skill">MongoDB</span>
+        <span class="skill">Docker</span>
+        <span class="skill">Kubernetes</span>
+        <span class="skill">Git</span>
+        <span class="skill">Nginx</span>
+        <span class="skill">CI/CD</span>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section>
+      <div class="section-title">// experiência profissional</div>
+
+      <div class="timeline">
+        <div class="job">
+          <div class="job-date">2024 - Atual</div>
+          <div>
+            <h3>Metro Casa</h3>
+            <strong>Analista • RPA</strong>
+            <p>
+              Desenvolvimento de automações com Python, Selenium e Playwright.
+              Monitoramento com Loguru e Sentry, tratamento de exceções e execução
+              robusta de fluxos em produção.
+            </p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-date">2023 - 2024</div>
+          <div>
+            <h3>Scalert Read</h3>
+            <strong>Desenvolvedor • Backend</strong>
+            <p>
+              Desenvolvimento de APIs robustas com FastAPI e Django, autenticação
+              OAuth2/JWT, otimização de queries e integração com Redis.
+            </p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-date">2023</div>
+          <div>
+            <h3>Call Center Multicarteira</h3>
+            <strong>Analista de Dados</strong>
+            <p>
+              Análise de dados, validação e higienização de leads com Pandas e
+              Scikit-learn, além de reprocessamento por carteira de clientes.
+            </p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-date">2020 - 2022</div>
+          <div>
+            <h3>Frame Manager Prime</h3>
+            <strong>Programador ADVPL • ERP Protheus</strong>
+            <p>
+              Customizações, automações e relatórios no ERP Protheus, com integração
+              de módulos via API.
+            </p>
+          </div>
+        </div>
+
+        <div class="job">
+          <div class="job-date">2019</div>
+          <div>
+            <h3>Bomquesai Eletrônicos</h3>
+            <strong>Desenvolvedor de Sistemas</strong>
+            <p>
+              Arquitetura e desenvolvimento de ERP customizado para gestão de estoque,
+              vendas e catálogo de produtos.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Projects -->
+    <section id="projetos">
+      <div class="section-title">// projetos com demonstrações visuais</div>
+
+      <div class="projects">
+        <div class="project">
+          <div class="project-head">
+            <h3>Automação RPA • ImobFlow</h3>
+            <p>Bot que faz login, busca CPF e registra histórico automaticamente.</p>
+          </div>
+
+          <div class="project-body">
+            <div class="green">$ iniciando automação...</div>
+            <div class="blue">> abrindo navegador Edge</div>
+            <div>> fazendo login...</div>
+            <div class="green">✔ logado com sucesso</div>
+
+            <div class="browser">
+              <div class="browser-bar">sistema.imobflow.com</div>
+              <div class="browser-screen">
+                <div>CPF: 000.000.000-00</div>
+                <div class="login-line"></div>
+                <div class="login-line" style="width:70%"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <h3>Monitoramento de Rede</h3>
+            <p>Análise de tráfego e integridade de conexões em tempo real.</p>
+          </div>
+
+          <div class="project-body">
+            <div class="network">
+              <div class="node n1">HOST</div>
+              <div class="node n2">SRV1</div>
+              <div class="node n3">SRV2</div>
+              <div class="node n4">INET</div>
+              <div class="packet"></div>
+            </div>
+            <div class="blue">172.16.0.3 → 8.8.8.8 | 1024b</div>
+            <div class="green">status: conexão estável</div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <h3>Mini-DB em C</h3>
+            <p>CRUD com persistência em CSV, estruturas, ponteiros e arquivo.</p>
+          </div>
+
+          <div class="project-body">
+            <div>SISTEMA MINI-DB C</div>
+            <br />
+            <div class="blue">1. Adicionar Produto</div>
+            <div>2. Listar Produtos</div>
+            <div>3. Excluir Produto</div>
+
+            <div class="table-demo">
+              <div class="row">
+                <strong>ID</strong>
+                <strong>Nome</strong>
+                <strong>Preço</strong>
+              </div>
+              <div class="row">
+                <span>01</span>
+                <span>Notebook</span>
+                <span>R$ 2500</span>
+              </div>
+              <div class="row">
+                <span>02</span>
+                <span>Mouse</span>
+                <span>R$ 89</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="project">
+          <div class="project-head">
+            <h3>Integração ERP Protheus</h3>
+            <p>Sincronização de produtos de API externa para tabela SB1.</p>
+          </div>
+
+          <div class="project-body">
+            <div class="blue">GET https://api.exemplo.com/v1/produtos</div>
+            <br />
+            <div class="green">✔ 4 registros recebidos</div>
+            <div>→ B1_COD: PROD-001 OK</div>
+            <div>→ B1_COD: PROD-002 OK</div>
+            <div>→ MSExecAuto executado</div>
+            <div class="green">✔ processamento concluído</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section>
+      <div class="section-title">// formação acadêmica</div>
+
+      <div class="education-grid">
+        <div class="education-card">
+          <div class="education-head">
+            <h3>Análise e Desenvolvimento de Sistemas</h3>
+            <p>Estácio • 2023 - 2025</p>
+          </div>
+
+          <div class="education-animation system-animation">
+            <div class="code-window">
+              <div class="code-line w80"></div>
+              <div class="code-line w55"></div>
+              <div class="code-line w70"></div>
+              <div class="code-line w45"></div>
+            </div>
+
+            <div class="api-box">API</div>
+
+            <div class="database-cylinder">
+              <span>DB</span>
+            </div>
+
+            <div class="system-flow"></div>
+          </div>
+        </div>
+
+        <div class="education-card">
+          <div class="education-head">
+            <h3>Técnico em Desenvolvimento Full Stack</h3>
+            <p>ETEC • 2018 - 2020</p>
+          </div>
+
+          <div class="education-animation fullstack-animation">
+            <div class="screen front">HTML</div>
+            <div class="screen back">CSS</div>
+            <div class="screen server">JS</div>
+
+            <div class="stack-bars">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    © 2026 José Vinícius Roque da Silva — Portfólio desenvolvido em HTML, CSS e JS.
+  </footer>
+
+  <script>
+    /* ==========================================================================
+       Terminal
+       ========================================================================== */
+
+    const terminal = document.getElementById("terminal");
+
+    const lines = [
+      '<span class="green">jose@portfolio:~$</span> iniciar_sistema',
+      '> carregando perfil profissional...',
+      '> conectando projetos...',
+      '> analisando stack técnica...',
+      '<span class="blue">Python • FastAPI • RPA • Dados • ADVPL</span>',
+      '<span class="green">✔ portfólio online com sucesso</span>'
+    ];
+
+    let index = 0;
+
+    function typeLine() {
+      if (index < lines.length) {
+        terminal.innerHTML += lines[index] + "<br>";
+        index++;
+        setTimeout(typeLine, 650);
+        return;
+      }
+
+      setTimeout(() => {
+        terminal.innerHTML = "";
+        index = 0;
+        typeLine();
+      }, 3000);
+    }
+
+    typeLine();
+
+    /* ==========================================================================
+       Scroll reveal
+       ========================================================================== */
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+
+        entry.target.style.opacity = 1;
+        entry.target.style.transform = "translateY(0)";
+      });
+    }, {
+      threshold: 0.15
+    });
+
+    document.querySelectorAll(".job, .project, .skill, .education-card").forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = "translateY(30px)";
+      el.style.transition = ".7s ease";
+      observer.observe(el);
+    });
+  </script>
+</body>
+</html>
